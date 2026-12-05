@@ -2,166 +2,274 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Triangle Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galactic Maaz | Browser Games</title>
+<meta name="description" content="Small games that run right in your browser. Made by Galactic Maaz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
-  html, body {
+  :root {
+    --night: #12102b;
+    --panel: #1c1940;
+    --line: #342f6b;
+    --ice: #edebff;
+    --mute: #a6a1d6;
+    --red: #ff6b5e;
+    --green: #9be564;
+    --blue: #5cc8ff;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
     margin: 0;
-    height: 100%;
-    background: #0d1117;
-    overflow: hidden;
-    font-family: system-ui, sans-serif;
+    background: var(--night);
+    color: var(--ice);
+    font-family: var(--body);
+    line-height: 1.6;
   }
-  canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+
+  header { padding: 20px 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 20px; text-decoration: none; }
+  nav { display: flex; gap: 22px; }
+  nav a { color: var(--mute); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--ice); }
+
+  .hero { position: relative; overflow: hidden; padding: 56px 0 96px; }
+  #sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .hero .wrap { position: relative; z-index: 1; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(44px, 11vw, 112px);
+    line-height: .98;
+    letter-spacing: -0.03em;
+    margin: 0 0 24px;
+    max-width: 11ch;
   }
-  #dl {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 8px;
-    background: #238636;
-    color: #fff;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0,0,0,.4);
-    transition: background .15s, transform .1s;
-    z-index: 10;
+  .lead { font-size: clamp(17px, 2.4vw, 21px); color: var(--mute); max-width: 46ch; margin: 0 0 32px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--ice);
+    transition: transform .12s, background .15s;
   }
-  #dl:hover {
-    background: #2ea043;
+  .btn.main { background: var(--ice); color: var(--night); }
+  .btn.main:hover { background: var(--green); border-color: var(--green); }
+  .btn.ghost:hover { background: var(--panel); }
+  .btn:active { transform: scale(.97); }
+
+  section { padding: 72px 0; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 5vw, 46px); letter-spacing: -0.02em; margin: 0 0 8px; }
+  .sub { color: var(--mute); margin: 0 0 36px; max-width: 52ch; }
+
+  .game {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
   }
-  #dl:active {
-    transform: scale(.96);
+  .game:last-child { border-bottom: 1px solid var(--line); }
+  .icon { width: 72px; height: 72px; border-radius: 18px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 30px; color: var(--night); }
+  .game h3 { margin: 0 0 2px; font-family: var(--display); font-size: 22px; }
+  .game p { margin: 0; color: var(--mute); font-size: 15px; }
+  .tags { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--mute); }
+  .play { padding: 10px 20px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; font-weight: 700; }
+  .play:hover { background: var(--ice); color: var(--night); }
+
+  .about { background: var(--panel); }
+  .about .wrap { display: grid; gap: 32px; }
+  .about p { color: var(--mute); max-width: 60ch; margin: 0 0 16px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .fact { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: var(--night); }
+  .fact b { display: block; font-family: var(--display); font-size: 30px; }
+  .fact span { color: var(--mute); font-size: 14px; }
+
+  .contact a.big { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 5vw, 44px); text-decoration-color: var(--red); text-underline-offset: 8px; }
+  footer { padding: 28px 0 40px; color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); }
+
+  @media (min-width: 800px) {
+    .about .wrap { grid-template-columns: 1.2fr 1fr; align-items: center; }
+  }
+  @media (max-width: 560px) {
+    nav { gap: 14px; }
+    .game { grid-template-columns: 56px 1fr; }
+    .icon { width: 56px; height: 56px; font-size: 24px; border-radius: 14px; }
+    .play { grid-column: 1 / -1; text-align: center; }
+    .facts { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<button id="dl">⬇ Download index.html</button>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Galactic Maaz</a>
+    <nav>
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Games that fit in a link.</h1>
+      <p class="lead">Placeholder text: Small games made by one person, played right in your browser. No download, no sign-up. Tap a link and play.</p>
+      <div class="btns">
+        <a class="btn main" href="#games">Play a game</a>
+        <a class="btn ghost" href="#about">About me</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="games">
+    <div class="wrap">
+      <h2>Games</h2>
+      <p class="sub">Placeholder text: Pick a game below. Each one opens on its own page and works on phone and computer.</p>
+
+      <div class="game">
+        <div class="icon" style="background:var(--red)">1</div>
+        <div>
+          <h3>Game One</h3>
+          <p>Placeholder text: A short line about what you do in this game.</p>
+          <div class="tags"><span class="tag">Survival</span><span class="tag">3D</span></div>
+        </div>
+        <a class="play" href="game1.html">Play Game One</a>
+      </div>
+
+      <div class="game">
+        <div class="icon" style="background:var(--green)">2</div>
+        <div>
+          <h3>Game Two</h3>
+          <p>Placeholder text: Another short line about this game and what makes it fun.</p>
+          <div class="tags"><span class="tag">Builder</span><span class="tag">Pixel</span></div>
+        </div>
+        <a class="play" href="game2.html">Play Game Two</a>
+      </div>
+
+      <div class="game">
+        <div class="icon" style="background:var(--blue)">3</div>
+        <div>
+          <h3>Game Three</h3>
+          <p>Placeholder text: One more game idea, coming soon.</p>
+          <div class="tags"><span class="tag">Shooter</span><span class="tag">First person</span></div>
+        </div>
+        <a class="play" href="game3.html">Play Game Three</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div>
+        <h2>About me</h2>
+        <p>Placeholder text: Hi, I'm Maaz. I build small games with HTML and JavaScript. Replace this paragraph with a few sentences about who you are and what you like making.</p>
+        <p>Placeholder text: Add a second paragraph about what you are working on next.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>3</b><span>Games online</span></div>
+        <div class="fact"><b>0</b><span>Downloads needed</span></div>
+        <div class="fact"><b>1</b><span>Person behind it</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Say hello</h2>
+      <p class="sub">Placeholder text: Questions, ideas or bugs? Send a message.</p>
+      <a class="big" href="mailto:you@example.com">you@example.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Placeholder text: &copy; 2026 Galactic Maaz. Made with HTML.</div>
+</footer>
 
 <script>
-  // =========================
-  // DOWNLOAD BUTTON
-  // Saves the current page's HTML as index.html
-  // =========================
-  document.getElementById("dl").addEventListener("click", function () {
-    // Grab the full current document HTML (including this script)
-    const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    const blob = new Blob([html], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
+  // Hero: a slowly turning RGB triangle among stars
+  const cv = document.getElementById("sky");
+  const ctx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, stars = [];
 
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "index.html";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-
-    // Clean up the object URL
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-
-  // =========================
-  // WEBGL SETUP
-  // =========================
-  const canvas = document.getElementById("c");
-  const gl = canvas.getContext("webgl");
-
-  if (!gl) {
-    document.body.innerHTML =
-      "<h1 style='color:#fff;padding:20px'>WebGL not supported</h1>";
-    throw new Error("WebGL not supported");
+  function size() {
+    const r = cv.getBoundingClientRect();
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = cv.width = r.width * d;
+    H = cv.height = r.height * d;
+    stars = Array.from({ length: 70 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: (Math.random() * 1.6 + .4) * d, t: Math.random() * 6
+    }));
   }
+  addEventListener("resize", size);
+  size();
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width  = Math.floor(canvas.clientWidth  * dpr);
-    canvas.height = Math.floor(canvas.clientHeight * dpr);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-  }
-  window.addEventListener("resize", resize);
-  resize();
+  function draw(ms) {
+    const t = reduce ? 0 : ms / 1000;
+    ctx.clearRect(0, 0, W, H);
 
-  // =========================
-  // SHADERS
-  // =========================
-  const vertSrc = `
-    attribute vec2 aPos;
-    attribute vec3 aColor;
-    varying vec3 vColor;
-    void main() {
-      vColor = aColor;
-      gl_Position = vec4(aPos, 0.0, 1.0);
+    for (const s of stars) {
+      ctx.globalAlpha = .35 + .35 * Math.sin(t * 1.2 + s.t);
+      ctx.fillStyle = "#edebff";
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, 6.283);
+      ctx.fill();
     }
-  `;
+    ctx.globalAlpha = 1;
 
-  const fragSrc = `
-    precision mediump float;
-    varying vec3 vColor;
-    void main() {
-      gl_FragColor = vec4(vColor, 1.0);
-    }
-  `;
+    const big = Math.min(W, H);
+    const cx = W > H ? W * .74 : W * .72;
+    const cy = W > H ? H * .5 : H * .78;
+    const R = big * (W > H ? .3 : .22);
+    const a = t * .35;
 
-  function compile(type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      throw new Error("Shader error: " + gl.getShaderInfoLog(s));
-    }
-    return s;
+    const pts = [0, 1, 2].map(i => {
+      const ang = a - Math.PI / 2 + i * 2.094;
+      return [cx + Math.cos(ang) * R, cy + Math.sin(ang) * R];
+    });
+    const cols = ["#ff6b5e", "#9be564", "#5cc8ff"];
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    ctx.lineTo(pts[1][0], pts[1][1]);
+    ctx.lineTo(pts[2][0], pts[2][1]);
+    ctx.closePath();
+    ctx.clip();
+    ctx.globalCompositeOperation = "lighter";
+    pts.forEach((p, i) => {
+      const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], R * 1.6);
+      g.addColorStop(0, cols[i]);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(cx - R * 2, cy - R * 2, R * 4, R * 4);
+    });
+    ctx.restore();
+
+    if (!reduce) requestAnimationFrame(draw);
   }
-
-  const program = gl.createProgram();
-  gl.attachShader(program, compile(gl.VERTEX_SHADER, vertSrc));
-  gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragSrc));
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    throw new Error("Link error: " + gl.getProgramInfoLog(program));
-  }
-  gl.useProgram(program);
-
-  // =========================
-  // TRIANGLE DATA
-  // =========================
-  const vertices = new Float32Array([
-     0.0,  0.6,  1.0, 0.3, 0.3,   // top (red)
-    -0.6, -0.5,  0.3, 1.0, 0.3,   // bottom-left (green)
-     0.6, -0.5,  0.3, 0.3, 1.0    // bottom-right (blue)
-  ]);
-
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-
-  const aPos   = gl.getAttribLocation(program, "aPos");
-  const aColor = gl.getAttribLocation(program, "aColor");
-
-  const STRIDE = 5 * 4;
-
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, STRIDE, 0);
-
-  gl.enableVertexAttribArray(aColor);
-  gl.vertexAttribPointer(aColor, 3, gl.FLOAT, false, STRIDE, 2 * 4);
-
-  // =========================
-  // RENDER LOOP
-  // =========================
-  function frame() {
-    gl.clearColor(0.05, 0.07, 0.09, 1.0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+  requestAnimationFrame(draw);
 </script>
 </body>
 </html>
